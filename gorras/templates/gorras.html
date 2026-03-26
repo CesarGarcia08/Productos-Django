@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos Gorras</title>
+        <h1>Gorras</h1>
+        {% if accion %}
+            <h2>{{accion}} Gorra</h2>
+
+            <form method="post">
+                {% csrf_token %}
+                <label for="nombre">Ingrese el nombre:</label>
+                <input type="text" name="nombre" id="nombre" value="{{gorra.nombre}}">
+                <label for="color">Ingrese el color:</label>
+                <input type="text" name="color" id="color" value="{{gorra.color}}">
+                <label for="cantidad">Ingrese el cantidad:</label>
+                <input type="number" name="cantidad" id="cantidad" value="{{gorra.cantidad}}">
+                <label for="tipo">Ingrese el tipo:</label>
+                <input type="text" name="tipo" value="{{gorra.nombre}}">
+                <label for="precio">Ingrese el precio:</label>
+                <input type="number" name="precio" id="precio" value="{{gorra.precio}}">
+                <label for="disponible">Ingrese el disponible:</label>
+                <input type="checkbox" name="disponible" id="disponible" {%if disponible%} checked {%endif%}>
+
+                <button type="submit">{{accion}}</button>
+
+            </form>
+        {%else%}
+            <a href="{% url 'crear' %}">Crear</a>
+        {%endif%}
+
+        {%for gorra in gorras%}
+            <ul>
+                <li>
+                    {{gorra.nombre}}--{{gorra.color}}--{{gorra.cantidad}}--{{gorra.tipo}}--{{gorra.precio}}--{{gorra.disponible}} 
+                    <a href="{% url 'eliminar' gorra.id %}">Eliminar</a>
+                    <a href="{% url 'actualizar' gorra.id %}">Actualizarr</a>
+                </li>
+            </ul>
+        {%endfor%}
+    
+</head>
+<body>
+    
+</body>
+</html>
